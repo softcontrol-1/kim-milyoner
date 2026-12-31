@@ -1,0 +1,11 @@
+Bu klasördeki sesler:
+
+  soru.mp3     -> sıradaki soruya geçiş (senin dosyan)
+  bekleme.mp3  -> Enter'a basınca, cevap açılmadan önce (senin dosyan: bekleme müziği)
+  dogru.mp3    -> doğru cevap (senin dosyan: kazanma sesi)
+  yanlis.mp3   -> yanlış cevap (senin dosyan)
+  secim.mp3    -> şık seçilince (oyunun kendi sesi)
+  joker.mp3    -> joker kullanılınca (oyunun kendi sesi)
+
+Birini değiştirmek istersen aynı adla kendi MP3 dosyanı koy, oyun onu çalar.
+Dosya adlarında Türkçe karakter kullanma (dogru, yanlis, secim).

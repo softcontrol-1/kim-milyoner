@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mola</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Rubik:wght@400;500&display=swap">
+<style>
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 35%,#1E3486 0%,#0B1850 50%,#050B28 100%);color:#F7F9FF;font-family:'Rubik',Arial,sans-serif;overflow:hidden}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2vh}
+h1{margin:0;font:700 9vh 'Oswald',Arial,sans-serif;letter-spacing:.4vh;color:#F2C14E}
+#t{font:700 30vh/1 'Oswald',Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:1vh}
+#t.end{color:#3FBF5A}
+p{margin:0;font-size:3.6vh;color:#BFCBF2}
+#bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;opacity:0;transition:opacity .2s}
+#bar:hover,#bar:focus-within{opacity:1}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #5D74BE;background:#0B1850;color:#F7F9FF;font:500 16px 'Rubik',Arial,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid #F2C14E;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>MOLA</h1>
+<div id="t">15:00</div>
+<p id="m">Film birazdan kaldığı yerden devam edecek</p>
+</main>
+<div id="bar">
+<button id="go">Başlat / Durdur (Boşluk)</button>
+<button id="minus">−1 dk (←)</button>
+<button id="plus">+1 dk (→)</button>
+<button id="reset">Sıfırla (R)</button>
+<button id="full">Tam ekran (F)</button>
+</div>
+<script>
+{
+const DEF = 15 * 60;
+let left = DEF, run = false, last = 0;
+const t = document.getElementById('t'), m = document.getElementById('m');
+const show = () => {
+  const s = Math.max(0, Math.ceil(left));
+  t.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const end = s === 0;
+  t.classList.toggle('end', end);
+  m.textContent = end ? 'Mola bitti, yerlerinize!' : 'Film birazdan kaldığı yerden devam edecek';
+  document.title = 'Mola ' + t.textContent;
+};
+const tick = now => {
+  if (run) { left -= (now - last) / 1000; if (left <= 0) { left = 0; run = false; } }
+  last = now; show(); requestAnimationFrame(tick);
+};
+requestAnimationFrame(n => { last = n; tick(n); });
+const toggle = () => { if (left <= 0) left = DEF; run = !run; };
+const add = d => { left = Math.max(0, left + d); };
+const reset = () => { run = false; left = DEF; };
+const full = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+document.getElementById('go').onclick = toggle;
+document.getElementById('minus').onclick = () => add(-60);
+document.getElementById('plus').onclick = () => add(60);
+document.getElementById('reset').onclick = reset;
+document.getElementById('full').onclick = full;
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === ' ' || k === 'enter') { toggle(); e.preventDefault(); }
+  else if (k === 'arrowleft') add(-60);
+  else if (k === 'arrowright') add(60);
+  else if (k === 'r') reset();
+  else if (k === 'f') full();
+});
+}
+</script>
+</body>
+</html>

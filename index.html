@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kim Milyoner Olmak İstemez Ki?</title>
+<meta name="claude:search" content="Projeksiyonda oynatılan, televizyon bilgi yarışması tarzında bir soru ekranı. Birden çok yarışmacı, her birine ayrı soru seti. Sunucu şıkka tıklayınca şık sarı yanar, cevap açılınca doğru şık yeşil, yanlış şık kırmızı olur. Seyirci ve telefon jokerleri (kullanınca ekranın ortasında animasyon), yarışma sesleri, yarışmacının önündeki tablette eş zamanlı görünüm, klavye kısayolları ve soru düzenleme penceresi var. Lacivert zemin, altın sarısı yazılar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{--navy:#08133D;--gold:#F2C14E;--line:#5D74BE;--edge:#A9BCF0;--ink:#F7F9FF;--soft:#BFCBF2;--sel:#F5A623;--ok:#3FBF5A;--bad:#E5483B}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#050B28;color:var(--ink);font-family:'Rubik',Arial,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#wrap{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:radial-gradient(ellipse at 50% 28%,#1E3486 0%,#0B1850 48%,#050B28 100%);overflow:hidden}
+.brand{position:absolute;left:128px;top:64px;font:700 34px 'Oswald',Arial,sans-serif;letter-spacing:3px;color:var(--gold);margin:0}
+.step{position:absolute;right:128px;top:64px;max-width:900px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 34px 'Oswald',Arial,sans-serif;letter-spacing:3px;color:var(--soft);margin:0}
+#jokers{position:absolute;left:50%;top:150px;transform:translateX(-50%);display:flex;gap:36px}
+.jk{width:190px;height:100px;border-radius:50%;border:4px solid var(--edge);background:linear-gradient(180deg,#13296E,#060F33);color:var(--ink);font:700 30px 'Oswald',Arial,sans-serif;cursor:pointer;display:grid;place-items:center;line-height:1}
+.jk small{display:block;font:500 18px 'Rubik',Arial,sans-serif;color:var(--soft);margin-top:4px}
+.jk.used{opacity:.3;text-decoration:line-through;border-color:#3c4a7a}
+.jk:focus-visible,.opt:focus-visible,#bar button:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
+#tag{position:absolute;left:0;right:0;top:300px;text-align:center;font:700 96px 'Oswald',Arial,sans-serif;color:var(--gold);margin:0}
+#tag small{display:block;font:500 32px 'Oswald',Arial,sans-serif;letter-spacing:6px;color:var(--soft)}
+#msg{position:absolute;left:0;right:0;top:420px;text-align:center;font:500 34px 'Rubik',Arial,sans-serif;color:var(--soft);margin:0}
+.ln{position:absolute;left:0;width:1920px;border-top:3px solid var(--line)}
+#qbox{position:absolute;left:150px;top:500px;width:1620px;height:190px;border:4px solid var(--edge);border-radius:95px;background:linear-gradient(180deg,#13296E,#060F33);display:flex;align-items:center;justify-content:center;padding:0 110px}
+#q{margin:0;text-align:center;font:500 46px/1.25 'Rubik',Arial,sans-serif}
+.opt{position:absolute;width:770px;height:104px;border:4px solid var(--edge);border-radius:52px;background:linear-gradient(180deg,#13296E,#060F33);display:flex;align-items:center;gap:22px;padding:0 56px;color:var(--ink);font:500 40px 'Rubik',Arial,sans-serif;text-align:left;cursor:pointer;transition:background .25s,border-color .25s,color .25s,opacity .3s}
+.opt b{font:700 42px 'Oswald',Arial,sans-serif;color:var(--gold)}
+.opt:hover:not(.gone){border-color:#fff}
+.opt.sel{background:var(--sel);border-color:#FFE3A8;color:#1A1200}
+.opt.sel b{color:#1A1200}
+.opt.wait{animation:blink .45s steps(2) infinite}
+@keyframes blink{50%{background:#C87F0A}}
+.opt.ok{background:var(--ok);border-color:#D9FFE0;color:#06210E;animation:none}
+.opt.ok b,.opt.bad b{color:inherit}
+.opt.bad{background:var(--bad);border-color:#FFD0CB;color:#fff;animation:none}
+.opt.gone{opacity:0;pointer-events:none}
+#jfx{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;z-index:4}
+#jfx.on{display:grid}
+#jfx::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(242,193,78,.35),rgba(5,11,40,.75) 60%);animation:jbg 1.9s ease forwards}
+#jfxIn{position:relative;width:640px;height:340px;border-radius:50%;border:8px solid var(--gold);background:linear-gradient(180deg,#1E3486,#060F33);display:grid;place-content:center;text-align:center;box-shadow:0 0 80px rgba(242,193,78,.6);animation:jpop 1.9s cubic-bezier(.2,.8,.2,1) forwards}
+#jfxT{font:700 110px/1 'Oswald',Arial,sans-serif;color:var(--gold)}
+#jfxS{font:500 40px 'Rubik',Arial,sans-serif;color:var(--soft);margin-top:12px}
+@keyframes jpop{0%{transform:translateY(-330px) scale(.25);opacity:0}22%{transform:translateY(0) scale(1.08);opacity:1}32%{transform:scale(1)}72%{transform:scale(1);opacity:1;filter:brightness(1)}100%{transform:scale(1.9);opacity:0;filter:brightness(2)}}
+@keyframes jbg{0%{opacity:0}20%{opacity:1}75%{opacity:1}100%{opacity:0}}
+#a0{left:150px;top:744px}#a1{left:1000px;top:744px}#a2{left:150px;top:878px}#a3{left:1000px;top:878px}
+</style>
+<div id="wrap"><div id="stage">
+<p class="brand">KİM MİLYONER OLMAK İSTEMEZ Kİ?</p>
+<p class="step" id="step">1. SORU</p>
+<div id="jokers">
+<button class="jk" id="j50" title="Yarı yarıya (5)">%50<small>yarı yarıya</small></button>
+<button class="jk" id="jaud" title="Seyirciye sor (S)">SEYİRCİ<small>salona sor</small></button>
+<button class="jk" id="jtel" title="Telefon (T)">TELEFON<small>bir arkadaşı ara</small></button>
+</div>
+<p id="tag"></p>
+<p id="msg"></p>
+<div id="jfx" aria-hidden="true"><div id="jfxIn"><b id="jfxT"></b><small id="jfxS"></small></div></div>
+<div class="ln" style="top:595px"></div><div class="ln" style="top:796px"></div><div class="ln" style="top:930px"></div>
+<div id="qbox"><p id="q"></p></div>
+<button class="opt" id="a0"><b>A:</b><span></span></button>
+<button class="opt" id="a1"><b>B:</b><span></span></button>
+<button class="opt" id="a2"><b>C:</b><span></span></button>
+<button class="opt" id="a3"><b>D:</b><span></span></button>
+</div></div>
+
+<style>
+#bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px;border-radius:14px;background:rgba(5,11,40,.92);opacity:0;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+@media (hover:none){#bar{opacity:.9}}
+#bar button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:#0B1850;color:var(--ink);font:500 16px 'Rubik',Arial,sans-serif;cursor:pointer}
+#bar .go{background:var(--gold);color:#1A1200;border-color:var(--gold)}
+body.tablet #bar,body.tablet #link{display:none}
+body.tablet .jk,body.tablet .opt{pointer-events:none}
+#link{position:fixed;right:10px;top:10px;padding:6px 12px;border-radius:8px;background:rgba(229,72,59,.85);color:#fff;font:500 14px 'Rubik',Arial,sans-serif;opacity:0;transition:opacity .2s;z-index:6}
+#link.ok{background:rgba(63,191,90,.85)}
+#link:empty{display:none}
+body:hover #link{opacity:1}
+#help,#edit{position:fixed;inset:0;display:none;place-items:center;background:rgba(2,6,24,.82);z-index:10}
+#help.on,#edit.on{display:grid}
+#edit .card{width:min(900px,94vw)}
+#eTxt{width:100%;height:55vh;font:15px/1.5 Consolas,'Courier New',monospace;padding:12px;border-radius:8px;border:2px solid var(--line);background:#050B28;color:var(--ink);resize:vertical}
+#eErr{color:#FFB4AB;margin:8px 0 0;min-height:1.4em}
+.card p{margin:6px 0;color:var(--soft)}
+.card{width:min(620px,92vw);max-height:90vh;overflow:auto;background:#0B1850;border:2px solid var(--edge);border-radius:18px;padding:24px 28px;font-size:16px}
+.card h2{margin:0 0 12px;font:700 28px 'Oswald',Arial,sans-serif;color:var(--gold)}
+.card table{width:100%;border-collapse:collapse}.card td{padding:6px 4px;border-top:1px solid #23346f}
+.card kbd{background:#1E3486;border-radius:6px;padding:2px 8px;font-family:inherit}
+.card label{display:block;margin:10px 0 4px;color:var(--soft)}
+.card input,.card select{width:100%;min-height:44px;font:16px 'Rubik',Arial,sans-serif;padding:8px 10px;border-radius:8px;border:2px solid var(--line);background:#050B28;color:var(--ink)}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.row button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--line);background:#13296E;color:var(--ink);font:500 16px 'Rubik',Arial,sans-serif;cursor:pointer}
+.row .go{background:var(--gold);color:#1A1200;border-color:var(--gold)}
+</style>
+<div id="link"></div>
+<div id="bar">
+<button id="bCprev">◀ Yarışmacı</button>
+<button id="bCnext">Yarışmacı ▶</button>
+<button id="bPrev">← Soru</button>
+<button id="bShow" class="go">Cevabı göster (Enter)</button>
+<button id="bNext">Soru →</button>
+<button id="bReset">Baştan başla (R)</button>
+<button id="bEdit">Soru listesi (L)</button>
+<button id="bSnd">Ses: açık (M)</button>
+<button id="bFull">Tam ekran (F)</button>
+<button id="bHelp">Kısayollar (H)</button>
+</div>
+
+<div id="help"><div class="card">
+<h2>Sunucu kısayolları</h2>
+<table>
+<tr><td><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> veya tıklama</td><td>Şıkkı seç, sarı yanar</td></tr>
+<tr><td><kbd>Enter</kbd> / <kbd>Boşluk</kbd></td><td>Cevabı aç: doğru yeşil, yanlış kırmızı</td></tr>
+<tr><td><kbd>→</kbd> / <kbd>←</kbd></td><td>Sonraki / önceki soru</td></tr>
+<tr><td><kbd>Y</kbd> / <kbd>Shift</kbd>+<kbd>Y</kbd></td><td>Sonraki / önceki yarışmacı (jokerler yenilenir)</td></tr>
+<tr><td><kbd>5</kbd></td><td>Yarı yarıya jokeri: iki şıkkı siler (tekrar basınca geri alır)</td></tr>
+<tr><td><kbd>S</kbd> / <kbd>T</kbd></td><td>Seyirci / telefon jokerini kullanıldı yap</td></tr>
+<tr><td><kbd>R</kbd></td><td>Bu yarışmacıyı baştan başlat</td></tr>
+<tr><td><kbd>L</kbd></td><td>Soru listesini aç ve düzenle</td></tr>
+<tr><td><kbd>F</kbd></td><td>Tam ekran</td></tr>
+<tr><td><kbd>M</kbd></td><td>Sesi aç / kapat</td></tr>
+<tr><td colspan="2">Tablet, sunucunun ekrana yazdığı adresi açınca bu ekranı otomatik takip eder.</td></tr>
+</table>
+<div class="row"><button class="go" id="hClose">Tamam</button></div>
+</div></div>
+
+<div id="edit"><div class="card">
+<h2>Soru listesi</h2>
+<p id="eWhere"></p>
+<textarea id="eTxt" spellcheck="false" aria-label="Soru listesi"></textarea>
+<p id="eErr"></p>
+<div class="row"><button id="eCancel">Vazgeç</button><button class="go" id="eSave">Kaydet</button></div>
+</div></div>
+<script>
+{
+const DEFAULT_TXT = "// =====================================================================\n//  KİM MİLYONER OLMAK İSTEMEZ? - SORU LİSTESİ\n//\n//  Nasıl yazılır:\n//   - Her yarışmacı \"###\" ile başlar, yanına adını yaz:   ### Ahmet\n//   - Her soru: soru satırı, 4 şık (A) B) C) D)) ve \"Cevap:\" satırı.\n//   - Sesli soruysa soru satırının başına [SES] yaz.\n//   - Birden çok doğru şık varsa:  Cevap: A C   ya da hepsi doğruysa:  Cevap: hepsi\n//   - \"//\" ile başlayan satırlar not satırıdır, oyunda görünmez.\n//   - Bir yarışmacıya istediğin kadar soru yazabilirsin (10 şart değil).\n// =====================================================================\n\n### Yarışmacı 1\n\n1. Türkiye’de hangi isimde bir il vardır?\nA) Süperman\nB) Spiderman\nC) Hulk\nD) Batman\nCevap: D\n\n2. Bilişim ve İnovasyon Topluluğu’nun etkinliklerini seviyor musunuz?\nA) Evet\nB) Evt\nC) eVEt\nD) Ewt\n// Bu soruda bütün şıklar doğru\nCevap: hepsi\n\n3. SüngerBob’un evi neye benzer?\nA) Midye kabuğuna\nB) Bir taşa\nC) Hindistan cevizine\nD) Ananasa\nCevap: D\n\n4. [SES] Dinlediğiniz bu zil sesi hangi markanın telefonuna aittir?\nA) Samsung\nB) Motorola\nC) Nokia\nD) Siemens\nCevap: C\n\n5. YouTube’a yüklenen ilk videonun adı nedir?\nA) Me at the zoo\nB) Hello World\nC) Charlie bit my finger\nD) Gangnam Style\nCevap: A\n\n6. Arabalar serisinin ilk filminde Guido, pit stop sırasında Şimşek McQueen’in 4 lastiğini kaç saniyede değiştirir?\nA) 1\nB) 3,14159\nC) 4\nD) 2027\nCevap: C\n\n7. Pac-Man oyununda hangi renkte hayalet yoktur?\nA) Kırmızı\nB) Pembe\nC) Turuncu\nD) Yeşil\nCevap: D\n\n8. Buz Devri 3: Dinozorların Şafağı’ndaki “Hanım hanım, bunlar benim yavrularım!” repliğini söyleyen karakteri Türkçede kim seslendirir?\nA) Haluk Bilginer\nB) Ali Poyrazoğlu\nC) Yekta Kopan\nD) Cem Yılmaz\nCevap: C\n\n9. Ulusal bayrağı dikdörtgen olmayan ülke hangisidir?\nA) İsviçre\nB) Nepal\nC) Vatikan\nD) Bhutan\nCevap: B\n\n10. Türkiye Cumhuriyeti’nin kurucusu Mustafa Kemal Atatürk’ün boyu, kilosu ve ayakkabı numarası sırasıyla nedir?\nA) 1,68 m – 70 kg – 40\nB) 1,74 m – 74-76 kg – 42\nC) 1,80 m – 80 kg – 44\nD) 1,70 m – 72 kg – 41\nCevap: B\n\n### Yarışmacı 2\n\n1. SüngerBob’un evi neye benzer?\nA) Ananas\nB) Hindistan cevizi\nC) Karpuz\nD) Midye kabuğu\nCevap: A\n\n2. Tom ve Jerry’de Jerry hangi hayvandır?\nA) Hamster\nB) Fare\nC) Sincap\nD) Tavşan\nCevap: B\n\n3. Chrome’da internet yokken çıkan oyunda hangi hayvan koşar?\nA) Kedi\nB) Dinozor\nC) Kuş\nD) Kaplumbağa\nCevap: B\n\n4. Süper Mario’nun mesleği nedir?\nA) Aşçı\nB) Tesisatçı\nC) Marangoz\nD) Taksici\nCevap: B\n\n5. Garfield en çok hangi yemeği sever?\nA) Pizza\nB) Hamburger\nC) Lazanya\nD) Balık\nCevap: C\n\n6. Among Us’ta gizlice herkesi avlayan oyuncuya ne denir?\nA) Impostor\nB) Crewmate\nC) Sheriff\nD) Ghost\nCevap: A\n\n7. Kalamar Squidward’ın evi neye benzer?\nA) Paskalya Adası heykeline (Moai)\nB) Deniz fenerine\nC) Kaleye\nD) Çaydanlığa\nCevap: A\n\n8. Bir ahtapotun kaç kalbi vardır?\nA) 1\nB) 2\nC) 3\nD) 8\nCevap: C\n\n9. Ananaslı “Hawaii pizzası” ilk olarak hangi ülkede yapıldı?\nA) Hawaii (ABD)\nB) İtalya\nC) Kanada\nD) Meksika\nCevap: C\n\n10. YouTube’a yüklenen ilk videonun adı nedir?\nA) Me at the zoo\nB) Hello World\nC) My First Video\nD) Charlie bit my finger\nCevap: A\n\n### Yarışmacı 3\n\n1. Şirinler kaç elma boyundadır?\nA) Bir\nB) İki\nC) Üç\nD) Beş\nCevap: C\n\n2. Temel Reis güçlenmek için ne yer?\nA) Havuç\nB) Ispanak\nC) Brokoli\nD) Pırasa\nCevap: B\n\n3. Sonic hangi hayvandır?\nA) Kirpi\nB) Tilki\nC) Köstebek\nD) Porsuk\nCevap: A\n\n4. Angry Birds’te kuşlar kime saldırır?\nA) Kedilere\nB) Domuzlara\nC) Kurbağalara\nD) Timsahlara\nCevap: B\n\n5. Oyuncak Hikâyesi’nde Buzz Lightyear’ın meşhur sözü hangisidir?\nA) Işık hızında!\nB) Sonsuzluğa ve ötesine!\nC) Asla pes etme!\nD) Görev başına!\nCevap: B\n\n6. Şirinler’de Gargamel’in kedisinin adı nedir?\nA) Azman\nB) Tekir\nC) Pamuk\nD) Karamel\nCevap: A\n\n7. Minecraft’ta bir Creeper öldürülünce ne düşürür?\nA) Elmas\nB) Barut\nC) Kemik\nD) Ok\nCevap: B\n\n8. Gökkuşağı bırakarak uçan Nyan Cat’in gövdesi neye benzer?\nA) Dolgulu bisküvi (Pop-Tart)\nB) Waffle\nC) Tost\nD) Hamburger\nCevap: A\n\n9. İnternetin en meşhur somurtkan kedisi Grumpy Cat’in gerçek adı neydi?\nA) Tardar Sauce\nB) Mr. Whiskers\nC) Garfield\nD) Bella\nCevap: A\n\n10. Wombat denen hayvanın kakası ne şekildedir?\nA) Küp\nB) Spiral\nC) Yıldız\nD) Üçgen\nCevap: A\n\n### Yarışmacı 4\n\n1. Scooby-Doo hangi cins köpektir?\nA) Danua\nB) Dalmaçyalı\nC) Golden\nD) Kangal\nCevap: A\n\n2. Arabalar filminde Şimşek McQueen’in yarış numarası kaçtır?\nA) 43\nB) 86\nC) 95\nD) 1\nCevap: C\n\n3. Pikachu hangi türde bir Pokémon’dur?\nA) Ateş\nB) Su\nC) Elektrik\nD) Çimen\nCevap: C\n\n4. WhatsApp’ta mesajın yanındaki iki mavi tik ne demektir?\nA) Mesaj okundu\nB) Mesaj gönderilemedi\nC) Mesaj silindi\nD) Mesaj arşivlendi\nCevap: A\n\n5. Instagram’ın ilk logosu neye benziyordu?\nA) Polaroid fotoğraf makinesine\nB) Kalbe\nC) Kuşa\nD) Cep telefonuna\nCevap: A\n\n6. Subway Surfers’ta karakteri kim kovalar?\nA) Müfettiş ve köpeği\nB) Bir ninja\nC) Bir zombi\nD) Bir robot\nCevap: A\n\n7. Fruit Ninja’da neyi kesmemen gerekir?\nA) Karpuzu\nB) Muzu\nC) Bombayı\nD) Ananası\nCevap: C\n\n8. Buz Devri’nde fındığın peşinden koşan sincabın adı nedir?\nA) Scrat\nB) Sid\nC) Manny\nD) Diego\nCevap: A\n\n9. Flamingolar neden pembedir?\nA) Doğuştan pembedirler\nB) Yedikleri yiyeceklerden\nC) Güneşte kaldıkları için\nD) Çamurda yıkandıkları için\nCevap: B\n\n10. Tetris ilk olarak hangi ülkede yapıldı?\nA) Japonya\nB) ABD\nC) Sovyetler Birliği\nD) Güney Kore\nCevap: C\n\n### Yarışmacı 5\n\n1. SüngerBob’un arkadaşı Patrick nerede yaşar?\nA) Bir kayanın altında\nB) Bir ananasın içinde\nC) Batık bir gemide\nD) Bir mağarada\nCevap: A\n\n2. Kung Fu Panda’daki pandanın adı nedir?\nA) Po\nB) Shifu\nC) Tai Lung\nD) Oogway\nCevap: A\n\n3. GTA’nın açılımı nedir?\nA) Grand Theft Auto\nB) Great Town Adventure\nC) Gangster Team Action\nD) Grand Turbo Arena\nCevap: A\n\n4. Madagaskar filmindeki penguenlerin lideri kimdir?\nA) Kowalski\nB) Rico\nC) Kaptan\nD) Er\nCevap: C\n\n5. Pac-Man’i labirentte kimler kovalar?\nA) Hayaletler\nB) Robotlar\nC) Kediler\nD) Uzaylılar\nCevap: A\n\n6. Twitter’ın yeni adı nedir?\nA) T\nB) X\nC) Y\nD) Threads\nCevap: B\n\n7. “This is fine” meme’indeki köpek nerede oturup kahvesini içer?\nA) Yanan bir odada\nB) Batan bir gemide\nC) Uzayda\nD) Bir kafede\nCevap: A\n\n8. Squid Game’deki ilk oyun hangisidir?\nA) Halat çekme\nB) Bilye\nC) Kırmızı ışık, yeşil ışık\nD) Şeker oyması\nCevap: C\n\n9. “Gangnam Style” şarkısı hangi ülkeden çıktı?\nA) Japonya\nB) Güney Kore\nC) Çin\nD) Tayland\nCevap: B\n\n10. SpaceX 2018’de uzaya hangi arabayı gönderdi?\nA) Tesla Roadster\nB) Tesla Cybertruck\nC) Ford Mustang\nD) Tofaş Şahin\nCevap: A\n\n### Yarışmacı 6\n\n1. Çizgi filmlerdeki Tweety hangi kuştur?\nA) Kanarya\nB) Papağan\nC) Muhabbet kuşu\nD) Civciv\nCevap: A\n\n2. Arabalar filminde Mater ne tür bir araçtır?\nA) İtfaiye aracı\nB) Çekici\nC) Ambulans\nD) Traktör\nCevap: B\n\n3. Luigi’nin şapkası hangi renktir?\nA) Kırmızı\nB) Yeşil\nC) Mavi\nD) Sarı\nCevap: B\n\n4. Shrek’te Eşek’in sevgilisi kimdir?\nA) Prenses Fiona\nB) Ejderha\nC) Çizmeli Kedi\nD) Kurabiye Adam\nCevap: B\n\n5. Ratatuy’daki aşçı farenin adı nedir?\nA) Remy\nB) Emile\nC) Linguini\nD) Gusteau\nCevap: A\n\n6. Clash Royale’deki Hog Rider neye biner?\nA) Ata\nB) Domuza\nC) Keçiye\nD) Ayıya\nCevap: B\n\n7. Bir ineğin midesi kaç bölmelidir?\nA) 1\nB) 2\nC) 3\nD) 4\nCevap: D\n\n8. La Casa de Papel’de soyguncuların takma adları nedir?\nA) Şehir adları\nB) Gezegen adları\nC) Renk adları\nD) Hayvan adları\nCevap: A\n\n9. Flappy Bird’de kuş neyin arasından geçer?\nA) Ağaçların\nB) Boruların\nC) Bulutların\nD) Binaların\nCevap: B\n\n10. Minecraft’ta Ender Dragon hangi boyutta yaşar?\nA) Nether\nB) The End\nC) Overworld\nD) Deep Dark\nCevap: B\n";
+const KEY = 'kmoi-soru-listesi-v2';
+const $ = id => document.getElementById(id);
+const TAB = /tablet/i.test(location.search + location.hash);
+const LIVE = location.protocol.startsWith('http') && !/claude/.test(location.hostname);
+if (TAB) document.body.classList.add('tablet');
+
+// ---- Metin dosyasını yarışmacı + soru listesine çevirir ----
+function parse(txt) {
+  const list = [], errs = [];
+  let cur = null, q = null;
+  const done = () => {
+    if (!q) return;
+    if (q.o.some(x => !x)) errs.push(q.line + '. satırdaki soruda 4 şık yok');
+    else if (q.a == null) errs.push(q.line + '. satırdaki sorunun "Cevap:" satırı yok');
+    else cur.qs.push({q:q.q, o:q.o, a:q.a, audio:q.audio});
+    q = null;
+  };
+  txt.replace(/\r/g, '').split('\n').forEach((raw, n) => {
+    const t = raw.trim();
+    if (!t || t.startsWith('//')) return;
+    let m;
+    if ((m = t.match(/^#{2,}\s*(.*)$/))) { done(); cur = {name: m[1].trim() || ('Yarışmacı ' + (list.length + 1)), qs: []}; list.push(cur); return; }
+    if (!cur) { cur = {name: 'Yarışmacı 1', qs: []}; list.push(cur); }
+    if ((m = t.match(/^([A-Da-d])\s*[)\.:\-]\s*(.*)$/)) && q && !q.o[m[1].toUpperCase().charCodeAt(0) - 65]) {
+      q.o['ABCD'.indexOf(m[1].toUpperCase())] = m[2].trim(); return;
+    }
+    if ((m = t.match(/^(cevap|doğru|dogru)\s*[:=]?\s*(.+)$/i)) && q) {
+      const v = m[2].trim();
+      const ks = /^hepsi|^tümü|^tumu/i.test(v) ? [0, 1, 2, 3] : [...new Set((v.match(/\b[A-Da-d]\b/g) || []).map(x => 'ABCD'.indexOf(x.toUpperCase())))];
+      if (ks.length) { q.a = ks.length === 1 ? ks[0] : ks; return; }
+    }
+    done();
+    let text = t.replace(/^\d+\s*[\.)\-]\s*/, '');
+    const audio = /\[ses\]/i.test(text);
+    text = text.replace(/\[ses\]\s*/ig, '').trim();
+    q = {q: text, o: ['', '', '', ''], a: null, audio: audio ? 1 : 0, line: n + 1};
+  });
+  done();
+  if (!list.length) errs.push('Hiç yarışmacı bulunamadı ("### Ad" satırı ekleyin)');
+  return {list, errs};
+}
+
+let TXT = DEFAULT_TXT;
+try { const s = localStorage.getItem(KEY); if (s && !LIVE) TXT = s; } catch (e) {}
+let DATA = parse(TXT).list;
+let st = {c:0, i:0, sel:null, shown:false, wait:false, used:{j50:0, jaud:0, jtel:0}, half:null, anim:0, animJ:''};
+let seenAnim = null;   // en son oynatılan joker animasyonu
+
+// ---- SESLER ----
+// "sesler" klasöründe aynı adlı bir mp3 varsa onu çalar, yoksa sesi tarayıcı kendisi üretir.
+const SND = ['soru','secim','bekleme','dogru','yanlis','joker'];
+const files = {};
+let muted = false, AC = null;
+try { muted = localStorage.getItem('kmoi-ses') === 'kapali'; } catch (e) {}
+// Önce sayfanın içine gömülü hazır sesler kullanılır; "sesler" klasöründe aynı adlı dosya varsa o öncelik alır.
+const EMB = {};
+if (!TAB) SND.forEach(n => {
+  if (EMB[n]) { const e = new Audio('data:audio/mpeg;base64,' + EMB[n]); e.preload = 'auto'; files[n] = e; }
+  if (/claude/.test(location.hostname)) return;
+  const a = new Audio('sesler/' + n + '.mp3');
+  a.preload = 'auto';
+  a.addEventListener('canplaythrough', () => files[n] = a, {once:true});
+});
+const ac = () => { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); return AC; };
+function tone(f, start, dur, type = 'sine', vol = .18, f2 = null) {
+  const c = ac(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + start;
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .05);
+}
+function noise(start, dur, from, to, vol = .25) {
+  const c = ac(); if (!c) return;
+  const b = c.createBuffer(1, c.sampleRate * dur, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + start;
+  src.buffer = b; f.type = 'bandpass'; f.Q.value = 2;
+  f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .4); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f).connect(g).connect(c.destination); src.start(t); src.stop(t + dur);
+}
+const SYNTH = {
+  soru:    () => { noise(0, .5, 300, 3000, .15); tone(784, .35, .5, 'triangle', .12); },
+  secim:   () => { tone(110, 0, .25, 'sine', .35, 60); tone(523, 0, .3, 'triangle', .14); tone(659, .08, .3, 'triangle', .12); },
+  bekleme: () => { for (let i = 0; i < 4; i++) { tone(70, i * .5, .22, 'sine', .45, 45); tone(70, i * .5 + .18, .2, 'sine', .3, 45); } tone(110, 0, 2.1, 'sawtooth', .04, 220); },
+  dogru:   () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .11, .5, 'triangle', .16)); [523, 659, 784].forEach(f => tone(f, .5, 1.1, 'sine', .1)); },
+  yanlis:  () => { tone(220, 0, .9, 'sawtooth', .12, 110); tone(233, 0, .9, 'sawtooth', .1, 116); tone(60, 0, .5, 'sine', .4, 40); },
+  joker:   () => { noise(0, .6, 400, 6000, .2); [1319, 1568, 2093].forEach((f, i) => tone(f, .25 + i * .07, .4, 'sine', .08)); tone(98, .3, .6, 'sine', .35, 55); },
+};
+let playing = null;
+function play(n) {
+  if (TAB || muted) return;
+  if (playing) { try { playing.pause(); } catch (e) {} playing = null; }
+  const f = files[n];
+  if (f) { try { f.currentTime = 0; f.play().catch(() => SYNTH[n]()); playing = f; return; } catch (e) {} }
+  SYNTH[n]();
+}
+function setMute(m) {
+  muted = m; try { localStorage.setItem('kmoi-ses', m ? 'kapali' : 'acik'); } catch (e) {}
+  $('bSnd').textContent = 'Ses: ' + (m ? 'kapalı' : 'açık') + ' (M)';
+  if (m && playing) { try { playing.pause(); } catch (e) {} }
+}
+
+// ---- JOKER ANİMASYONU ----
+const JNAME = {j50: ['%50', 'yarı yarıya jokeri kullanıldı'], jaud: ['SEYİRCİ', 'jokeri kullanıldı'], jtel: ['TELEFON', 'jokeri kullanıldı']};
+let fxTimer = null;
+function jokerFx(j) {
+  const n = JNAME[j]; if (!n) return;
+  $('jfxT').textContent = n[0]; $('jfxS').textContent = n[1];
+  const fx = $('jfx'); fx.classList.remove('on'); void fx.offsetWidth; fx.classList.add('on');
+  clearTimeout(fxTimer); fxTimer = setTimeout(() => fx.classList.remove('on'), 1950);
+}
+let tabView = null;   // tablette sunucudan gelen görünüm
+let timer = null;
+const opts = [0,1,2,3].map(i => $('a' + i));
+const QS = () => (DATA[st.c] || {qs: []}).qs;
+const isOk = (d, k) => Array.isArray(d.a) ? d.a.includes(k) : k === d.a;   // birden çok doğru şık olabilir
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $('stage').style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+}
+addEventListener('resize', fit); fit();
+
+// ---- YARI YARIYA ----
+// st.half = {i: soru sırası, k: [silinen iki şık]}. Sadece kullanıldığı soruda geçerlidir.
+const isGone = k => !!st.half && st.half.i === st.i && st.half.k.includes(k);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function fifty() {
+  const d = QS()[st.i];
+  if (TAB || st.shown || st.wait || !d) return;
+  if (st.used.j50) { st.used.j50 = 0; st.half = null; render(); return; }   // yanlışlıkla basıldıysa geri al
+  const wrong = shuffle([0, 1, 2, 3].filter(k => !isOk(d, k)));
+  const right = shuffle([0, 1, 2, 3].filter(k => isOk(d, k)));
+  st.half = {i: st.i, k: [...wrong, ...right].slice(0, 2)};   // önce yanlışlar silinir, en az bir doğru hep kalır
+  if (isGone(st.sel)) st.sel = null;
+  st.used.j50 = 1; st.anim = (st.anim || 0) + 1; st.animJ = 'j50'; play('joker');
+  render();
+}
+function render() {
+  const name = TAB ? (tabView?.name || '') : (DATA[st.c]?.name || '');
+  const qs = TAB ? (tabView?.qs || []) : QS();
+  const d = qs[st.i];
+  $('step').textContent = name ? name + ' · ' + (st.i + 1) + '. SORU' : (st.i + 1) + '. SORU';
+  $('q').textContent = d ? d.q : (TAB ? 'Yarışma birazdan başlıyor' : 'Bu yarışmacıya henüz soru eklenmedi');
+  $('tag').innerHTML = d && d.audio ? '<small>SESLİ SORU</small>Sesi dinleyin' : '';
+  if (!TAB) $('msg').textContent = d ? '' : 'Soru eklemek için L tuşuna basın';
+  opts.forEach((b, k) => {
+    b.querySelector('span').textContent = d ? d.o[k] : '';
+    b.className = 'opt';
+    if (isGone(k)) b.classList.add('gone');
+    if (st.wait && st.sel === k && !st.shown) b.classList.add('wait');
+    if (st.sel === k) b.classList.add('sel');
+    if (st.shown && d) {
+      if (isOk(d, k)) b.classList.add('ok');
+      else if (k === st.sel) b.classList.add('bad');
+    }
+  });
+  ['j50','jaud','jtel'].forEach(j => $(j).classList.toggle('used', !!st.used[j]));
+  if (seenAnim === null) seenAnim = st.anim || 0;
+  else if ((st.anim || 0) > seenAnim) { seenAnim = st.anim; jokerFx(st.animJ); }
+  if (!TAB) {
+    window.claude?.hot?.snapshot?.(() => st);
+    if (LIVE) fetch('/state', {method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({st, name: DATA[st.c]?.name || '', qs: QS().map(x => ({q:x.q, o:x.o, a:x.a, audio:x.audio}))})})
+      .then(() => setLink(true)).catch(() => setLink(false));
+  }
+}
+function setLink(ok) { const l = $('link'); l.textContent = ok ? 'Tablet bağlantısı: hazır' : 'Tablet bağlantısı yok'; l.className = ok ? 'ok' : ''; }
+
+function go(n, quiet) {
+  clearTimeout(timer);
+  const before = st.i;
+  st.i = Math.max(0, Math.min(Math.max(QS().length - 1, 0), n));
+  if (!quiet && (st.i !== before || n === 0) && QS()[st.i]) play('soru');
+  st.sel = null; st.shown = false; st.wait = false;
+  render();
+}
+function contestant(n) {
+  if (!DATA.length) return;
+  st.c = (n + DATA.length) % DATA.length;
+  st.used = {j50:0, jaud:0, jtel:0}; st.half = null;
+  go(0);
+}
+function pick(k) {
+  if (TAB || st.shown || st.wait || !QS()[st.i] || isGone(k)) return;
+  st.sel = k; play('secim'); render();
+}
+function reveal() {
+  if (TAB || st.shown || st.wait || st.sel == null || !QS()[st.i]) return;
+  st.wait = true; play('bekleme'); render();
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    st.wait = false; st.shown = true;
+    play(isOk(QS()[st.i], st.sel) ? 'dogru' : 'yanlis');
+    render();
+  }, 2200);
+}
+function toggleJ(j) {
+  if (TAB) return;
+  st.used[j] = st.used[j] ? 0 : 1;
+  if (st.used[j]) { st.anim = (st.anim || 0) + 1; st.animJ = j; play('joker'); }
+  render();
+}
+function resetAll() { st.used = {j50:0, jaud:0, jtel:0}; st.half = null; go(0); }
+function full() {
+  try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
+}
+
+// ---- Soru listesi penceresi ----
+function openEdit() {
+  $('eTxt').value = TXT;
+  $('eWhere').textContent = LIVE ? 'Kaydedince bilgisayardaki sorular.txt dosyası da güncellenir.' : 'Kaydedilenler bu tarayıcıda saklanır.';
+  $('eErr').textContent = '';
+  $('edit').classList.add('on'); $('eTxt').focus();
+}
+const closeEdit = () => $('edit').classList.remove('on');
+$('eSave').onclick = () => {
+  const txt = $('eTxt').value, r = parse(txt);
+  if (r.errs.length) { $('eErr').textContent = 'Kaydedilmedi: ' + r.errs.slice(0, 3).join(' · '); return; }
+  TXT = txt; DATA = r.list;
+  if (LIVE) fetch('/sorular', {method:'POST', headers:{'Content-Type':'text/plain; charset=utf-8'}, body: txt}).catch(() => {});
+  else { try { localStorage.setItem(KEY, txt); } catch (e) {} }
+  closeEdit();
+  if (st.c >= DATA.length) st.c = 0;
+  go(st.i, true);
+};
+$('eCancel').onclick = closeEdit;
+
+opts.forEach((b, k) => b.onclick = () => pick(k));
+$('j50').onclick = fifty; $('jaud').onclick = () => toggleJ('jaud'); $('jtel').onclick = () => toggleJ('jtel');
+$('bPrev').onclick = () => go(st.i - 1); $('bNext').onclick = () => go(st.i + 1);
+$('bCprev').onclick = () => contestant(st.c - 1); $('bCnext').onclick = () => contestant(st.c + 1);
+$('bShow').onclick = reveal; $('bReset').onclick = resetAll; $('bEdit').onclick = openEdit;
+$('bFull').onclick = full; $('bSnd').onclick = () => setMute(!muted); setMute(muted); $('bHelp').onclick = () => $('help').classList.add('on');
+$('hClose').onclick = () => $('help').classList.remove('on');
+
+addEventListener('pointerdown', () => ac(), {once:true});
+addEventListener('keydown', e => {
+  if (TAB) return;
+  ac();
+  if ($('edit').classList.contains('on')) { if (e.key === 'Escape') closeEdit(); return; }
+  if ($('help').classList.contains('on')) { if (['Escape','Enter','h','H'].includes(e.key)) $('help').classList.remove('on'); return; }
+  const k = e.key.toLowerCase();
+  const map = {a:0, b:1, c:2, d:3, '1':0, '2':1, '3':2, '4':3};
+  if (k in map) { pick(map[k]); e.preventDefault(); }
+  else if (k === 'enter' || k === ' ') { reveal(); e.preventDefault(); }
+  else if (k === 'arrowright' || k === 'pagedown') go(st.i + 1);
+  else if (k === 'arrowleft' || k === 'pageup') go(st.i - 1);
+  else if (k === 'y') contestant(st.c + (e.shiftKey ? -1 : 1));
+  else if (k === '5') fifty();
+  else if (k === 's') toggleJ('jaud');
+  else if (k === 't') toggleJ('jtel');
+  else if (k === 'r') resetAll();
+  else if (k === 'l') { openEdit(); e.preventDefault(); }
+  else if (k === 'f') full();
+  else if (k === 'm') setMute(!muted);
+  else if (k === 'h') $('help').classList.add('on');
+});
+
+if (TAB) {
+  if (LIVE) {
+    const es = new EventSource('/events');
+    let first = true;
+    es.onmessage = e => { try { const m = JSON.parse(e.data); if (m.st) { if (first) { seenAnim = m.st.anim || 0; first = false; } st = m.st; tabView = m; render(); } } catch (x) {} };
+    es.onopen = () => $('msg').textContent = '';
+    es.onerror = () => { $('msg').textContent = 'Sunucuya bağlanılamıyor, tekrar deneniyor…'; };
+  } else $('msg').textContent = 'Tablet modu için sayfayı sunucunun adresinden açın';
+  render();
+} else if (LIVE) {
+  fetch('/sorular.txt', {cache:'no-store'}).then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => { const r = parse(t); if (!r.errs.length) { TXT = t; DATA = r.list; } else $('msg').textContent = 'sorular.txt hatalı: ' + r.errs[0]; go(0, true); })
+    .catch(() => go(0, true));
+} else {
+  const start = d => { if (d && typeof d.c === 'number') st = {...st, ...d}; render(); };
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+}
+</script>
+</body>
+</html>

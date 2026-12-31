@@ -1,0 +1,12 @@
+// =====================================================================
+//  KİM MİLYONER OLMAK İSTEMEZ? - SORU LİSTESİ
+//
+//  Nasıl yazılır:
+//   - Her yarışmacı "###" ile başlar, yanına adını yaz:   ### Ahmet
+//   - Her soru: soru satırı, 4 şık (A) B) C) D)) ve "Cevap:" satırı.
+//   - Sesli soruysa soru satırının başına [SES] yaz.
+//   - Birden çok doğru şık varsa:  Cevap: A C   ya da hepsi doğruysa:  Cevap: hepsi
+//   - "//" ile başlayan satırlar not satırıdır, oyunda görünmez.
+//   - Bir yarışmacıya istediğin kadar soru yazabilirsin (10 şart değil).
+// =====================================================================
+
